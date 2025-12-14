@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>переходим на RedOS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>мы вас очень понимаем, может это поможет</h1>
+        <a href="mailto:tregubovsy@irkutsk-dobycha.gazprom.ru?subject=Новый вопрос по RedOS" class="add-question-btn">+ Добавить вопрос</a>
+    </header>
+    
+    <div class="container">
+        <aside class="sidebar">
+            <nav>
+                <ul class="faq-list" id="faqList">
+                    <!-- Раздел "Первые шаги" -->
+                    <li class="section-divider"></li>
+                    <li class="section-title" onclick="toggleSection(this)">
+                        <span class="arrow">▶</span> Первые шаги
+                    </li>
+                    <li class="section-divider"></li>
+                    <div class="section-content" style="display: none;">
+                        <li><a href="#" onclick="showVideo('restore.mp4')">Где мои файлы с Windows?</a></li>
+                        <li><a href="#" onclick="showVideo('2monitors.mp4')">Как поменять местами мониторы?</a></li>
+                        <li><a href="#" onclick="showVideo('arrangement.mp4')">Как отключить авторасположение ярлычков?</a></li>
+                        <li><a href="#" onclick="showVideo('list_view.mp4')">Как задать тип отображения файлов для всех папок?</a></li>
+                        <li><a href="#" onclick="showVideo('labels.mp4')">Как сделать ссылку (ярлык) на рабоем столе?</a></li>
+                        <li><a href="#" onclick="showVideo('screenshot.mp4')">Как сделать скриншот?</a></li>
+                    </div>
+                    
+                    <!-- Раздел "Работа с программами" -->
+                    <li class="section-divider"></li>
+                    <li class="section-title" onclick="toggleSection(this)">
+                        <span class="arrow">▶</span> Работа с программами
+                    </li>
+                    <li class="section-divider"></li>
+                    <div class="section-content" style="display: none;">
+                        <li><a href="#" onclick="showVideo('archive.mp4')">Как тут архивировать?</a></li>
+                        <li><a href="#" onclick="showVideo('remmina_panel.mp4')">Как открыть Интернет, докс и т.п. на весь экран?</a></li>
+                        <li><a href="#" onclick="showVideo('signature.webm')">Как вставить подпись в почте?</a></li>
+                        <li><a href="#" onclick="showVideo('pdf_editor.mp4')">Как редактировать pdf?</a></li>
+                    </div>
+
+                    <!-- Раздел "Литория" -->
+                    <li class="section-divider"></li>
+                    <li class="section-title" onclick="toggleSection(this)">
+                        <span class="arrow">▶</span> Литория
+                    </li>
+                    <li class="section-divider"></li>
+                    <div class="section-content" style="display: none;">
+                        <li><a href="#" onclick="showVideo('litoria_install.mp4')">Установка</a></li>
+                        <li><a href="#" onclick="showVideo('litoria_decryption.mp4')">Как расшифровать файл?</a></li>
+                    </div>
+                </ul>
+            </nav>
+        </aside>
+        
+        <main class="content">
+            <section class="video-container" id="videoContainer">
+                <p>Выберите вопрос из списка слева для просмотра видеоинструкции</p>
+            </section>
+        </main>
+    </div>
+    
+    <footer class="footer">
+        <p>© ОСЭРЛИУС ГПУ</p>
+    </footer>
+
+    <script>
+        // Показ видео
+        function showVideo(videoFile) {
+            const videoContainer = document.getElementById('videoContainer');
+            videoContainer.innerHTML = `
+                <video controls autoplay>
+                    <source src="assets/video/${videoFile}" type="video/mp4">
+                    Ваш браузер не поддерживает видео тег.
+                </video>
+                <p>Видеоинструкция</p>
+            `;
+        }
+
+        // Функция для сворачивания/разворачивания разделов
+        function toggleSection(sectionTitle) {
+            const sectionContent = sectionTitle.nextElementSibling.nextElementSibling;
+            const arrow = sectionTitle.querySelector('.arrow');
+            
+            if (sectionContent.style.display === 'none') {
+                sectionContent.style.display = 'block';
+                arrow.textContent = '▼';
+            } else {
+                sectionContent.style.display = 'none';
+                arrow.textContent = '▶';
+            }
+        }
+
+        // По умолчанию все разделы развёрнуты
+        document.addEventListener('DOMContentLoaded', function() {
+            const arrows = document.querySelectorAll('.arrow');
+            arrows.forEach(arrow => {
+                arrow.textContent = '▼';
+            });
+        });
+    </script>
+</body>
+</html>
