@@ -3,72 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>переходим на RedOS</title>
+    <meta name="description" content="Интерактивный справочник по переходу на RedOS с видеоинструкциями">
+    <meta name="author" content="ОСЭРЛИУС ГПУ">
+    <title>Переходим на RedOS - Справочник</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header class="header">
-        <h1>мы вас очень понимаем, может это поможет</h1>
-        <a href="mailto:tregubovsy@irkutsk-dobycha.gazprom.ru?subject=Новый вопрос по RedOS" class="add-question-btn">+ Добавить вопрос</a>
+    <!-- Шапка страницы -->
+    <header class="header" role="banner">
+        <h1 class="header__title">Мы вас очень понимаем, возможно это поможет</h1>
+        <a href="mailto:tregubovsy@irkutsk-dobycha.gazprom.ru?subject=Новый вопрос по RedOS" 
+           class="header__add-question-btn"
+           aria-label="Добавить новый вопрос по электронной почте">
+            + Добавить вопрос
+        </a>
     </header>
     
+    <!-- Основной контейнер -->
     <div class="container">
-        <aside class="sidebar">
-            <nav>
+        <!-- Боковая панель с навигацией -->
+        <aside class="sidebar" role="complementary" aria-label="Список вопросов">
+            <nav role="navigation" aria-label="Навигация по разделам">
                 <ul class="faq-list" id="faqList">
+                    
                     <!-- Раздел "Первые шаги" -->
-                    <li class="section-divider"></li>
-                    <li class="section-title" onclick="toggleSection(this)">
-                        <span class="arrow">▶</span> Первые шаги
+                    <li class="section-divider" role="separator"></li>
+                    <li class="section-title" onclick="toggleSection(this)" 
+                        role="button" 
+                        aria-expanded="true"
+                        aria-controls="firstStepsSection">
+                        <span class="arrow" aria-hidden="true">▼</span> Первые шаги
                     </li>
-                    <li class="section-divider"></li>
-                    <div class="section-content" style="display: none;">
-                        <li><a href="#" onclick="showVideo('restore.mp4')">Где мои файлы с Windows?</a></li>
-                        <li><a href="#" onclick="showVideo('2monitors.mp4')">Как поменять местами мониторы?</a></li>
-                        <li><a href="#" onclick="showVideo('arrangement.mp4')">Как отключить авторасположение ярлычков?</a></li>
-                        <li><a href="#" onclick="showVideo('list_view.mp4')">Как задать тип отображения файлов для всех папок?</a></li>
-                        <li><a href="#" onclick="showVideo('labels.mp4')">Как сделать ссылку (ярлык) на рабоем столе?</a></li>
-                        <li><a href="#" onclick="showVideo('screenshot.mp4')">Как сделать скриншот?</a></li>
+                    <li class="section-divider" role="separator"></li>
+                    <div class="section-content" id="firstStepsSection">
+                        <li><a href="#" onclick="showVideo('restore.mp4')" role="button">Где мои файлы с Windows?</a></li>
+                        <li><a href="#" onclick="showVideo('2monitors.mp4')" role="button">Как поменять местами мониторы?</a></li>
+                        <li><a href="#" onclick="showVideo('arrangement.mp4')" role="button">Как отключить авторасположение ярлычков?</a></li>
+                        <li><a href="#" onclick="showVideo('list_view.mp4')" role="button">Как задать тип отображения файлов для всех папок?</a></li>
+                        <li><a href="#" onclick="showVideo('labels.mp4')" role="button">Как сделать ссылку (ярлык) на рабочем столе?</a></li>
+                        <li><a href="#" onclick="showVideo('screenshot.mp4')" role="button">Как сделать скриншот?</a></li>
                     </div>
                     
                     <!-- Раздел "Работа с программами" -->
-                    <li class="section-divider"></li>
-                    <li class="section-title" onclick="toggleSection(this)">
-                        <span class="arrow">▶</span> Работа с программами
+                    <li class="section-divider" role="separator"></li>
+                    <li class="section-title" onclick="toggleSection(this)" 
+                        role="button" 
+                        aria-expanded="false"
+                        aria-controls="programsSection">
+                        <span class="arrow" aria-hidden="true">▶</span> Работа с программами
                     </li>
-                    <li class="section-divider"></li>
-                    <div class="section-content" style="display: none;">
-                        <li><a href="#" onclick="showVideo('archive.mp4')">Как тут архивировать?</a></li>
-                        <li><a href="#" onclick="showVideo('remmina_panel.mp4')">Как открыть Интернет, докс и т.п. на весь экран?</a></li>
-                        <li><a href="#" onclick="showVideo('signature.webm')">Как вставить подпись в почте?</a></li>
-                        <li><a href="#" onclick="showVideo('pdf_editor.mp4')">Как редактировать pdf?</a></li>
+                    <li class="section-divider" role="separator"></li>
+                    <div class="section-content" id="programsSection" style="display: none;">
+                        <li><a href="#" onclick="showVideo('archive.mp4')" role="button">Как тут архивировать?</a></li>
+                        <li><a href="#" onclick="showVideo('remmina_panel.mp4')" role="button">Как открыть Интернет, докс и т.п. на весь экран?</a></li>
+                        <li><a href="#" onclick="showVideo('signature.mp4')" role="button">Как вставить подпись в почте?</a></li>
+                        <li><a href="#" onclick="showVideo('pdf_editor.mp4')" role="button">Как редактировать pdf?</a></li>
                     </div>
 
                     <!-- Раздел "Литория" -->
-                    <li class="section-divider"></li>
-                    <li class="section-title" onclick="toggleSection(this)">
-                        <span class="arrow">▶</span> Литория
+                    <li class="section-divider" role="separator"></li>
+                    <li class="section-title" onclick="toggleSection(this)" 
+                        role="button" 
+                        aria-expanded="false"
+                        aria-controls="litoriaSection">
+                        <span class="arrow" aria-hidden="true">▶</span> Литория
                     </li>
-                    <li class="section-divider"></li>
-                    <div class="section-content" style="display: none;">
-                        <li><a href="#" onclick="showVideo('litoria_install.mp4')">Установка</a></li>
-                        <li><a href="#" onclick="showVideo('litoria_decryption.mp4')">Как расшифровать файл?</a></li>
+                    <li class="section-divider" role="separator"></li>
+                    <div class="section-content" id="litoriaSection" style="display: none;">
+                        <li><a href="#" onclick="showVideo('litoria_install.mp4')" role="button">Установка</a></li>
+                        <li><a href="#" onclick="showVideo('litoria_decryption.mp4')" role="button">Как расшифровать файл?</a></li>
                     </div>
+
+                    <!-- Раздел "Ошибки" -->
+                    <li class="section-divider" role="separator"></li>
+                    <li class="section-title" onclick="toggleSection(this)" 
+                        role="button" 
+                        aria-expanded="true"
+                        aria-controls="ErrorsSection">
+                        <span class="arrow" aria-hidden="true">▼</span> Сбои, ошибки
+                    </li>
+                    <li class="section-divider" role="separator"></li>
+                    <div class="section-content" id="litoriaSection">
+                        <li><a href="#" onclick="showVideo('iuspd_cookies.mp4')" role="button">Перестал открываться ИУСПД</a></li>
+                    </div>
+
                 </ul>
             </nav>
         </aside>
         
-        <main class="content">
-            <section class="video-container" id="videoContainer">
-                <p>Выберите вопрос из списка слева для просмотра видеоинструкции</p>
+        <!-- Основное содержимое -->
+        <main class="content" role="main">
+            <section class="video-container" id="videoContainer" aria-live="polite">
+                <p class="video-container__placeholder">Выберите вопрос из списка слева для просмотра видеоинструкции</p>
             </section>
         </main>
     </div>
     
-    <footer class="footer">
-        <p>© ОСЭРЛИУС ГПУ</p>
+    <!-- Подвал страницы -->
+    <footer class="footer" role="contentinfo">
+        <p class="footer__copyright">© ОСЭРЛИУС ГПУ</p>
     </footer>
 
+    <!-- Основной JavaScript -->
     <script>
         // Показ видео
         function showVideo(videoFile) {
@@ -90,17 +126,24 @@
             if (sectionContent.style.display === 'none') {
                 sectionContent.style.display = 'block';
                 arrow.textContent = '▼';
+                sectionTitle.setAttribute('aria-expanded', 'true');
             } else {
                 sectionContent.style.display = 'none';
                 arrow.textContent = '▶';
+                sectionTitle.setAttribute('aria-expanded', 'false');
             }
         }
 
-        // По умолчанию все разделы развёрнуты
+        // Добавляем поддержку клавиатуры для доступности
         document.addEventListener('DOMContentLoaded', function() {
-            const arrows = document.querySelectorAll('.arrow');
-            arrows.forEach(arrow => {
-                arrow.textContent = '▼';
+            const sectionTitles = document.querySelectorAll('.section-title');
+            sectionTitles.forEach(title => {
+                title.addEventListener('keydown', function(event) {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        toggleSection(this);
+                    }
+                });
             });
         });
     </script>

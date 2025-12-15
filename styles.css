@@ -1,5 +1,13 @@
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
     font-family: 'Arial', sans-serif;
+    line-height: 1.6;
     margin: 0;
     padding: 0;
     background-color: #f5f5f5;
@@ -7,84 +15,105 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    font-size: 14px;
 }
 
+/* ===== ШАПКА ===== */
 .header {
     background-color: #d40000;
     color: white;
     padding: 15px 20px;
     text-align: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.header h1 {
+.header__title {
     margin: 0;
-    font-size: 24px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
 }
 
-.add-question-btn {
+.header__add-question-btn {
     color: white;
     text-decoration: none;
-    background-color: #555; /* Серый фон */
-    padding: 5px 15px;
+    background-color: #555;
+    padding: 8px 16px;
     border-radius: 3px;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s ease, transform 0.2s ease;
     font-weight: bold;
+    font-size: 0.9rem;
 }
 
-.add-question-btn:hover {
+.header__add-question-btn:hover,
+.header__add-question-btn:focus {
     background-color: #777;
+    transform: translateY(-1px);
+    outline: 2px solid rgba(255, 255, 255, 0.5);
 }
 
+/* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
 .container {
     display: flex;
     flex: 1;
+    min-height: 0; /* Для корректного скроллинга в Firefox */
 }
 
+/* ===== БОКОВАЯ ПАНЕЛЬ ===== */
 .sidebar {
     width: 400px;
     background-color: #2c3e50;
     color: white;
     padding: 20px 0;
     flex-shrink: 0;
+    overflow-y: auto; /* Скролл при необходимости */
 }
 
 .faq-list {
     list-style-type: none;
-    padding: 0;
-    margin: 0;
 }
 
 .faq-list li a {
     display: block;
     color: white;
-    padding: 10px 20px;
+    padding: 12px 20px;
     text-decoration: none;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s ease;
+    border-left: 3px solid transparent;
 }
 
-.faq-list li a:hover {
+.faq-list li a:hover,
+.faq-list li a:focus {
     background-color: #d40000;
+    border-left-color: #fff;
+    outline: none;
 }
 
+/* ===== ОСНОВНОЕ СОДЕРЖИМОЕ ===== */
 .content {
     flex: 1;
-    padding: 0;
     background-color: white;
     display: flex;
 }
 
 .video-container {
     flex: 1;
-    padding: 20px;
+    padding: 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     background-color: #f0f0f0;
+    text-align: center;
+}
+
+.video-container__placeholder {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
 }
 
 video {
@@ -92,136 +121,106 @@ video {
     max-height: 80vh;
     background-color: #000;
     width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
+.video-container__caption {
+    margin-top: 15px;
+    color: #333;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* ===== ПОДВАЛ ===== */
 .footer {
     background-color: #2c3e50;
     color: white;
     text-align: center;
-    padding: 10px 0;
-    font-size: 12px;
+    padding: 15px 0;
+    font-size: 0.85rem;
 }
 
-/* Стили модального окна */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.5);
+.footer__copyright {
+    margin: 0;
+    opacity: 0.8;
 }
 
-.modal-content {
-    background-color: #fefefe;
-    margin: 10% auto;
-    padding: 20px;
-    border-radius: 5px;
-    width: 50%;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    position: relative;
-}
-
-.close-btn {
-    position: absolute;
-    right: 15px;
-    top: 10px;
-    font-size: 24px;
-    cursor: pointer;
-    color: #aaa;
-}
-
-.close-btn:hover {
-    color: #333;
-}
-
-/* Стили формы */
-#questionForm {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-#questionForm textarea {
-    height: 150px;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    resize: vertical;
-}
-
-#questionForm button {
-    background-color: #d40000;
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-#questionForm button:hover {
-    background-color: #b30000;
-}
-
-/* Стили для разделителей */
+/* ===== РАЗДЕЛИТЕЛИ РАЗДЕЛОВ ===== */
 .section-divider {
     height: 1px;
-    background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
-    margin: 8px 10px;
+    background: linear-gradient(to right, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.3) 50%, 
+        transparent 100%);
+    margin: 10px 15px;
     list-style: none;
 }
 
+/* ===== ЗАГОЛОВКИ РАЗДЕЛОВ ===== */
 .section-title {
     color: #ecf0f1;
-    padding: 8px 10px 0px 10px;
-    text-align: center;
+    padding: 0px 15px;
     list-style: none;
-    font-size: 10px;
+    font-size: 0.6rem;
     font-weight: 600;
     letter-spacing: 1px;
-    opacity: 0.8;
-    text-transform: uppercase;
-}
-
-/* Стили для аккордеона */
-.section-title {
-    color: #ecf0f1;
-    padding: 8px 10px;
-    text-align: left;
-    list-style: none;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    opacity: 0.8;
+    opacity: 0.9;
     text-transform: uppercase;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s ease;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 8px;
+    user-select: none;
 }
 
-.section-title:hover {
+.section-title:hover,
+.section-title:focus {
     background-color: rgba(255, 255, 255, 0.1);
+    outline: none;
 }
 
+/* ===== СТРЕЛКИ АККОРДЕОНА ===== */
 .arrow {
-    font-size: 8px;
-    transition: transform 0.3s;
+    font-size: 0.7rem;
+    transition: transform 0.3s ease;
+    display: inline-block;
+    min-width: 10px;
 }
 
+/* ===== СОДЕРЖИМОЕ РАЗДЕЛОВ ===== */
 .section-content {
     transition: all 0.3s ease;
+    overflow: hidden;
 }
 
 .section-content li a {
-    padding-left: 30px; /* Отступ для вложенных вопросов */
-    background-color: rgba(0, 0, 0, 0.1);
+    padding-left: 35px;
+    background-color: rgba(0, 0, 0, 0.05);
+    font-size: 0.95rem;
 }
 
-.section-content li a:hover {
+.section-content li a:hover,
+.section-content li a:focus {
     background-color: #d40000;
+}
+
+/* ===== МЕДИА-ЗАПРОСЫ (базовые для FHD) ===== */
+@media screen and (min-width: 1920px) {
+    .sidebar {
+        width: 450px;
+    }
+    
+    .video-container {
+        padding: 60px;
+    }
+}
+
+/* ===== ПОДСВЕТКА ДЛЯ ДОСТУПНОСТИ ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
